@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.StockingOutboundMapper">
+    
+    <resultMap type="StockingOutbound" id="StockingOutboundResult">
+        <result property="outboundId"    column="outbound_id"    />
+        <result property="outboundName"    column="outbound_name"    />
+        <result property="typesOfFabric"    column="types_of_fabric"    />
+        <result property="specification"    column="specification"    />
+        <result property="num"    column="num"    />
+        <result property="square"    column="square"    />
+        <result property="square2"    column="square2"    />
+        <result property="outboundTime"    column="outbound_time"    />
+        <result property="processingFee"    column="processing_fee"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectStockingOutboundVo">
+        select outbound_id, outbound_name, types_of_fabric, specification, num, square, square2, outbound_time, processing_fee, create_by, create_time, update_by, update_time, remark from stocking_outbound
+    </sql>
+
+    <select id="selectStockingOutboundList" parameterType="StockingOutbound" resultMap="StockingOutboundResult">
+        <include refid="selectStockingOutboundVo"/>
+        <where>  
+            <if test="outboundName != null  and outboundName != ''"> and outbound_name like concat('%', #{outboundName}, '%')</if>
+            <if test="typesOfFabric != null  and typesOfFabric != ''"> and types_of_fabric = #{typesOfFabric}</if>
+            <if test="specification != null  and specification != ''"> and specification = #{specification}</if>
+            <if test="num != null "> and num = #{num}</if>
+            <if test="square != null "> and square = #{square}</if>
+            <if test="square2 != null "> and square2 = #{square2}</if>
+            <if test="params.beginOutboundTime != null and params.beginOutboundTime != '' and params.endOutboundTime != null and params.endOutboundTime != ''"> and outbound_time between #{params.beginOutboundTime} and #{params.endOutboundTime}</if>
+            <if test="processingFee != null "> and processing_fee = #{processingFee}</if>
+        </where>
+    </select>
+    
+    <select id="selectStockingOutboundByOutboundId" parameterType="Long" resultMap="StockingOutboundResult">
+        <include refid="selectStockingOutboundVo"/>
+        where outbound_id = #{outboundId}
+    </select>
+
+    <insert id="insertStockingOutbound" parameterType="StockingOutbound" useGeneratedKeys="true" keyProperty="outboundId">
+        insert into stocking_outbound
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="outboundName != null">outbound_name,</if>
+            <if test="typesOfFabric != null">types_of_fabric,</if>
+            <if test="specification != null">specification,</if>
+            <if test="num != null">num,</if>
+            <if test="square != null">square,</if>
+            <if test="square2 != null">square2,</if>
+            <if test="outboundTime != null">outbound_time,</if>
+            <if test="processingFee != null">processing_fee,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="outboundName != null">#{outboundName},</if>
+            <if test="typesOfFabric != null">#{typesOfFabric},</if>
+            <if test="specification != null">#{specification},</if>
+            <if test="num != null">#{num},</if>
+            <if test="square != null">#{square},</if>
+            <if test="square2 != null">#{square2},</if>
+            <if test="outboundTime != null">#{outboundTime},</if>
+            <if test="processingFee != null">#{processingFee},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateStockingOutbound" parameterType="StockingOutbound">
+        update stocking_outbound
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="outboundName != null">outbound_name = #{outboundName},</if>
+            <if test="typesOfFabric != null">types_of_fabric = #{typesOfFabric},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="num != null">num = #{num},</if>
+            <if test="square != null">square = #{square},</if>
+            <if test="square2 != null">square2 = #{square2},</if>
+            <if test="outboundTime != null">outbound_time = #{outboundTime},</if>
+            <if test="processingFee != null">processing_fee = #{processingFee},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where outbound_id = #{outboundId}
+    </update>
+
+    <delete id="deleteStockingOutboundByOutboundId" parameterType="Long">
+        delete from stocking_outbound where outbound_id = #{outboundId}
+    </delete>
+
+    <delete id="deleteStockingOutboundByOutboundIds" parameterType="String">
+        delete from stocking_outbound where outbound_id in 
+        <foreach item="outboundId" collection="array" open="(" separator="," close=")">
+            #{outboundId}
+        </foreach>
+    </delete>
+
+</mapper>

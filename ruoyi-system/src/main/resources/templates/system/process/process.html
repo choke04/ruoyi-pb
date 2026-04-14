@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+    <th:block th:include="include :: header('生产订单列表')" />
+</head>
+<body class="gray-bg">
+     <div class="container-div">
+        <div class="row">
+            <div class="col-sm-12 search-collapse">
+                <form id="formId">
+                    <div class="select-list">
+                        <ul>
+                            <li>
+                                <label>客户姓名：</label>
+                                <input type="text" name="customerName"/>
+                            </li>
+                            <li>
+                                <label>布料种类：</label>
+                                <select name="typesOfFabric" th:with="type=${@dict.getType('types_of_fabric')}">
+                                    <option value="">所有</option>
+                                    <option th:each="dict : ${type}" th:text="${dict.dictLabel}" th:value="${dict.dictValue}"></option>
+                                </select>
+                            </li>
+                            <li>
+                                <label>规格：</label>
+                                <input type="text" name="specification"/>
+                            </li>
+                            <li>
+                                <label>数量：</label>
+                                <input type="text" name="num"/>
+                            </li>
+                            <li>
+                                <label>平方：</label>
+                                <input type="text" name="square"/>
+                            </li>
+                            <li>
+                                <label>实际用料（平方）：</label>
+                                <input type="text" name="square2"/>
+                            </li>
+                            <li class="select-time">
+                                <label>入库时间：</label>
+                                <input type="text" class="time-input" id="startTime" placeholder="开始时间" name="params[beginStockingTime]"/>
+                                <span>-</span>
+                                <input type="text" class="time-input" id="endTime" placeholder="结束时间" name="params[endStockingTime]"/>
+                            </li>
+                            <li>
+                                <label>加工费：</label>
+                                <input type="text" name="processingFee"/>
+                            </li>
+                            <li>
+                                <a class="btn btn-primary btn-rounded btn-sm" onclick="$.table.search()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                                <a class="btn btn-warning btn-rounded btn-sm" onclick="$.form.reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+
+            <div class="btn-group-sm" id="toolbar" role="group">
+                <a class="btn btn-success" onclick="$.operate.add()" shiro:hasPermission="system:process:add">
+                    <i class="fa fa-plus"></i> 添加
+                </a>
+                <a class="btn btn-primary single disabled" onclick="$.operate.edit()" shiro:hasPermission="system:process:edit">
+                    <i class="fa fa-edit"></i> 修改
+                </a>
+                <a class="btn btn-danger multiple disabled" onclick="$.operate.removeAll()" shiro:hasPermission="system:process:remove">
+                    <i class="fa fa-remove"></i> 删除
+                </a>
+                <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="system:process:export">
+                    <i class="fa fa-download"></i> 导出
+                </a>
+            </div>
+            <div class="col-sm-12 select-table table-striped">
+                <table id="bootstrap-table"></table>
+            </div>
+        </div>
+    </div>
+    <th:block th:include="include :: footer" />
+    <script th:inline="javascript">
+        var editFlag = [[${@permission.hasPermi('system:process:edit')}]];
+        var removeFlag = [[${@permission.hasPermi('system:process:remove')}]];
+        var typesOfFabricDatas = [[${@dict.getType('types_of_fabric')}]];
+        var prefix = ctx + "system/process";
+
+        $(function() {
+            var options = {
+                url: prefix + "/list",
+                createUrl: prefix + "/add",
+                updateUrl: prefix + "/edit/{id}",
+                removeUrl: prefix + "/remove",
+                exportUrl: prefix + "/export",
+                modalName: "生产订单",
+                columns: [{
+                    checkbox: true
+                },
+                {
+                    field: 'productionId',
+                    title: '入库ID',
+                    visible: false
+                },
+                {
+                    field: 'customerName',
+                    title: '客户姓名'
+                },
+                {
+                    field: 'typesOfFabric',
+                    title: '布料种类',
+                    formatter: function(value, row, index) {
+                       return $.table.selectDictLabel(typesOfFabricDatas, value);
+                    }
+                },
+                {
+                    field: 'specification',
+                    title: '规格'
+                },
+                {
+                    field: 'num',
+                    title: '数量'
+                },
+                {
+                    field: 'square',
+                    title: '平方'
+                },
+                {
+                    field: 'square2',
+                    title: '实际用料（平方）'
+                },
+                {
+                    field: 'stockingTime',
+                    title: '入库时间'
+                },
+                {
+                    field: 'processingFee',
+                    title: '加工费'
+                },
+                {
+                    field: 'remark',
+                    title: '备注'
+                },
+                {
+                    title: '操作',
+                    align: 'center',
+                    formatter: function(value, row, index) {
+                        var actions = [];
+                        actions.push('<a class="btn btn-success btn-xs ' + editFlag + '" href="javascript:void(0)" onclick="$.operate.edit(\'' + row.productionId + '\')"><i class="fa fa-edit"></i>编辑</a> ');
+                        actions.push('<a class="btn btn-danger btn-xs ' + removeFlag + '" href="javascript:void(0)" onclick="$.operate.remove(\'' + row.productionId + '\')"><i class="fa fa-remove"></i>删除</a>');
+                        return actions.join('');
+                    }
+                }]
+            };
+            $.table.init(options);
+        });
+    </script>
+</body>
+</html>

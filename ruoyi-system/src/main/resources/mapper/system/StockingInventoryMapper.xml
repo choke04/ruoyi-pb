@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.StockingInventoryMapper">
+    
+    <resultMap type="StockingInventory" id="StockingInventoryResult">
+        <result property="stockingId"    column="stocking_id"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="typesOfFabric"    column="types_of_fabric"    />
+        <result property="specification"    column="specification"    />
+        <result property="num"    column="num"    />
+        <result property="square"    column="square"    />
+        <result property="square2"    column="square2"    />
+        <result property="square3"    column="square3"    />
+        <result property="square4"    column="square4"    />
+        <result property="processingFee"    column="processing_fee"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectStockingInventoryVo">
+        select stocking_id, customer_name, types_of_fabric, specification, num, square, square2, square3, square4, processing_fee, create_by, create_time, update_by, update_time, remark from stocking_Inventory
+    </sql>
+
+    <select id="selectStockingInventoryList" parameterType="StockingInventory" resultMap="StockingInventoryResult">
+        <include refid="selectStockingInventoryVo"/>
+        <where>  
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="typesOfFabric != null  and typesOfFabric != ''"> and types_of_fabric = #{typesOfFabric}</if>
+            <if test="specification != null  and specification != ''"> and specification = #{specification}</if>
+            <if test="num != null "> and num = #{num}</if>
+            <if test="square != null "> and square = #{square}</if>
+            <if test="square2 != null "> and square2 = #{square2}</if>
+            <if test="square3 != null "> and square3 = #{square3}</if>
+            <if test="square4 != null "> and square4 = #{square4}</if>
+            <if test="processingFee != null "> and processing_fee = #{processingFee}</if>
+            <if test="params.beginUpdateTime != null and params.beginUpdateTime != '' and params.endUpdateTime != null and params.endUpdateTime != ''"> and update_time between #{params.beginUpdateTime} and #{params.endUpdateTime}</if>
+            <if test="remark != null  and remark != ''"> and remark like concat('%', #{remark}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectStockingInventoryByStockingId" parameterType="Long" resultMap="StockingInventoryResult">
+        <include refid="selectStockingInventoryVo"/>
+        where stocking_id = #{stockingId}
+    </select>
+
+    <insert id="insertStockingInventory" parameterType="StockingInventory" useGeneratedKeys="true" keyProperty="stockingId">
+        insert into stocking_Inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerName != null">customer_name,</if>
+            <if test="typesOfFabric != null">types_of_fabric,</if>
+            <if test="specification != null">specification,</if>
+            <if test="num != null">num,</if>
+            <if test="square != null">square,</if>
+            <if test="square2 != null">square2,</if>
+            <if test="square3 != null">square3,</if>
+            <if test="square4 != null">square4,</if>
+            <if test="processingFee != null">processing_fee,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerName != null">#{customerName},</if>
+            <if test="typesOfFabric != null">#{typesOfFabric},</if>
+            <if test="specification != null">#{specification},</if>
+            <if test="num != null">#{num},</if>
+            <if test="square != null">#{square},</if>
+            <if test="square2 != null">#{square2},</if>
+            <if test="square3 != null">#{square3},</if>
+            <if test="square4 != null">#{square4},</if>
+            <if test="processingFee != null">#{processingFee},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateStockingInventory" parameterType="StockingInventory">
+        update stocking_Inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="typesOfFabric != null">types_of_fabric = #{typesOfFabric},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="num != null">num = #{num},</if>
+            <if test="square != null">square = #{square},</if>
+            <if test="square2 != null">square2 = #{square2},</if>
+            <if test="square3 != null">square3 = #{square3},</if>
+            <if test="square4 != null">square4 = #{square4},</if>
+            <if test="processingFee != null">processing_fee = #{processingFee},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where stocking_id = #{stockingId}
+    </update>
+
+    <delete id="deleteStockingInventoryByStockingId" parameterType="Long">
+        delete from stocking_Inventory where stocking_id = #{stockingId}
+    </delete>
+
+    <delete id="deleteStockingInventoryByStockingIds" parameterType="String">
+        delete from stocking_Inventory where stocking_id in 
+        <foreach item="stockingId" collection="array" open="(" separator="," close=")">
+            #{stockingId}
+        </foreach>
+    </delete>
+
+</mapper>

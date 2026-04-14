@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.CostMapper">
+    
+    <resultMap type="Cost" id="CostResult">
+        <result property="costId"    column="cost_id"    />
+        <result property="expenditureItemse"    column="expenditure_itemse"    />
+        <result property="money"    column="money"    />
+        <result property="dataTime"    column="data_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectCostVo">
+        select cost_id, expenditure_itemse, money, data_time, create_by, create_time, update_by, update_time, remark from cost
+    </sql>
+
+    <select id="selectCostList" parameterType="Cost" resultMap="CostResult">
+        <include refid="selectCostVo"/>
+        <where>  
+            <if test="expenditureItemse != null  and expenditureItemse != ''"> and expenditure_itemse = #{expenditureItemse}</if>
+            <if test="params.beginMoney != null and params.beginMoney != '' and params.endMoney != null and params.endMoney != ''"> and money between #{params.beginMoney} and #{params.endMoney}</if>
+            <if test="params.beginDataTime != null and params.beginDataTime != '' and params.endDataTime != null and params.endDataTime != ''"> and data_time between #{params.beginDataTime} and #{params.endDataTime}</if>
+            <if test="remark != null  and remark != ''"> and remark like concat('%', #{remark}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectCostByCostId" parameterType="Long" resultMap="CostResult">
+        <include refid="selectCostVo"/>
+        where cost_id = #{costId}
+    </select>
+
+    <insert id="insertCost" parameterType="Cost" useGeneratedKeys="true" keyProperty="costId">
+        insert into cost
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="expenditureItemse != null">expenditure_itemse,</if>
+            <if test="money != null">money,</if>
+            <if test="dataTime != null">data_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="expenditureItemse != null">#{expenditureItemse},</if>
+            <if test="money != null">#{money},</if>
+            <if test="dataTime != null">#{dataTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCost" parameterType="Cost">
+        update cost
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="expenditureItemse != null">expenditure_itemse = #{expenditureItemse},</if>
+            <if test="money != null">money = #{money},</if>
+            <if test="dataTime != null">data_time = #{dataTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where cost_id = #{costId}
+    </update>
+
+    <delete id="deleteCostByCostId" parameterType="Long">
+        delete from cost where cost_id = #{costId}
+    </delete>
+
+    <delete id="deleteCostByCostIds" parameterType="String">
+        delete from cost where cost_id in 
+        <foreach item="costId" collection="array" open="(" separator="," close=")">
+            #{costId}
+        </foreach>
+    </delete>
+
+</mapper>

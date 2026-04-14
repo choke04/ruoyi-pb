@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.StockingProcessingMapper">
+    
+    <resultMap type="StockingProcessing" id="StockingProcessingResult">
+        <result property="stockingId"    column="stocking_id"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="typeName"    column="type_name"    />
+        <result property="typesOfFabric"    column="types_of_fabric"    />
+        <result property="colour"    column="colour"    />
+        <result property="specification1"    column="specification1"    />
+        <result property="specification2"    column="specification2"    />
+        <result property="specification3"    column="specification3"    />
+        <result property="specification4"    column="specification4"    />
+        <result property="specification5"    column="specification5"    />
+        <result property="specification6"    column="specification6"    />
+        <result property="specification7"    column="specification7"    />
+        <result property="specification8"    column="specification8"    />
+        <result property="num"    column="num"    />
+        <result property="square"    column="square"    />
+        <result property="square2"    column="square2"    />
+        <result property="square3"    column="square3"    />
+        <result property="name"    column="name"    />
+        <result property="useTime"    column="use_time"    />
+        <result property="stockingTime"    column="stocking_time"    />
+        <result property="outboundTime"    column="outbound_time"    />
+        <result property="processingFee"    column="processing_fee"    />
+        <result property="processingFep2"    column="processing_fep2"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectStockingProcessingVo">
+        select stocking_id, customer_name, type_name, types_of_fabric, colour, specification1, specification2, specification3, specification4, specification5, specification6, specification7, specification8, num, square, square2,square3, name, use_time, stocking_time, outbound_time, processing_fee, processing_fep2, create_by, create_time, update_by, update_time, remark from stocking_processing
+    </sql>
+
+    <select id="selectStockingProcessingList" parameterType="StockingProcessing" resultMap="StockingProcessingResult">
+        <include refid="selectStockingProcessingVo"/>
+        <where>  
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="typeName != null  and typeName != ''"> and type_name like concat('%', #{typeName}, '%')</if>
+            <if test="typesOfFabric != null  and typesOfFabric != ''"> and types_of_fabric = #{typesOfFabric}</if>
+            <if test="colour != null  and colour != ''"> and colour = #{colour}</if>
+            <if test="specification1 != null  and specification1 != ''"> and specification1 = #{specification1}</if>
+            <if test="specification2 != null  and specification2 != ''"> and specification2 = #{specification2}</if>
+            <if test="specification3 != null  and specification3 != ''"> and specification3 = #{specification3}</if>
+            <if test="specification4 != null  and specification4 != ''"> and specification4 = #{specification4}</if>
+            <if test="specification5 != null  and specification5 != ''"> and specification5 = #{specification5}</if>
+            <if test="specification6 != null  and specification6 != ''"> and specification6 = #{specification6}</if>
+            <if test="specification7 != null  and specification7 != ''"> and specification7 = #{specification7}</if>
+            <if test="specification8 != null  and specification8 != ''"> and specification8 = #{specification8}</if>
+            <if test="num != null "> and num = #{num}</if>
+            <if test="square != null "> and square = #{square}</if>
+            <if test="square2 != null "> and square2 = #{square2}</if>
+            <if test="square3 != null "> and square3 = #{square3}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="useTime != null "> and use_time = #{useTime}</if>
+            <if test="params.beginStockingTime != null and params.beginStockingTime != '' and params.endStockingTime != null and params.endStockingTime != ''"> and stocking_time between #{params.beginStockingTime} and #{params.endStockingTime}</if>
+            <if test="params.beginOutboundTime != null and params.beginOutboundTime != '' and params.endOutboundTime != null and params.endOutboundTime != ''"> and outbound_time between #{params.beginOutboundTime} and #{params.endOutboundTime}</if>
+            <if test="processingFee != null "> and processing_fee = #{processingFee}</if>
+            <if test="processingFep2 != null "> and processing_fep2 = #{processingFep2}</if>
+            <if test="remark != null  and remark != ''"> and remark like concat('%', #{remark}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectStockingProcessingByStockingId" parameterType="Long" resultMap="StockingProcessingResult">
+        <include refid="selectStockingProcessingVo"/>
+        where stocking_id = #{stockingId}
+    </select>
+
+    <insert id="insertStockingProcessing" parameterType="StockingProcessing" useGeneratedKeys="true" keyProperty="stockingId">
+        insert into stocking_processing
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerName != null">customer_name,</if>
+            <if test="typeName != null">type_name,</if>
+            <if test="typesOfFabric != null">types_of_fabric,</if>
+            <if test="colour != null">colour,</if>
+            <if test="specification1 != null">specification1,</if>
+            <if test="specification2 != null">specification2,</if>
+            <if test="specification3 != null">specification3,</if>
+            <if test="specification4 != null">specification4,</if>
+            <if test="specification5 != null">specification5,</if>
+            <if test="specification6 != null">specification6,</if>
+            <if test="specification7 != null">specification7,</if>
+            <if test="specification8 != null">specification8,</if>
+            <if test="num != null">num,</if>
+            <if test="square != null">square,</if>
+            <if test="square2 != null">square2,</if>
+            <if test="square3 != null">square3,</if>
+            <if test="name != null">name,</if>
+            <if test="useTime != null">use_time,</if>
+            <if test="stockingTime != null">stocking_time,</if>
+            <if test="outboundTime != null">outbound_time,</if>
+            <if test="processingFee != null">processing_fee,</if>
+            <if test="processingFep2 != null">processing_fep2,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerName != null">#{customerName},</if>
+            <if test="typeName != null">#{typeName},</if>
+            <if test="typesOfFabric != null">#{typesOfFabric},</if>
+            <if test="colour != null">#{colour},</if>
+            <if test="specification1 != null">#{specification1},</if>
+            <if test="specification2 != null">#{specification2},</if>
+            <if test="specification3 != null">#{specification3},</if>
+            <if test="specification4 != null">#{specification4},</if>
+            <if test="specification5 != null">#{specification5},</if>
+            <if test="specification6 != null">#{specification6},</if>
+            <if test="specification7 != null">#{specification7},</if>
+            <if test="specification8 != null">#{specification8},</if>
+            <if test="num != null">#{num},</if>
+            <if test="square != null">#{square},</if>
+            <if test="square2 != null">#{square2},</if>
+            <if test="square3 != null">#{square3},</if>
+            <if test="name != null">#{name},</if>
+            <if test="useTime != null">#{useTime},</if>
+            <if test="stockingTime != null">#{stockingTime},</if>
+            <if test="outboundTime != null">#{outboundTime},</if>
+            <if test="processingFee != null">#{processingFee},</if>
+            <if test="processingFep2 != null">#{processingFep2},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateStockingProcessing" parameterType="StockingProcessing">
+        update stocking_processing
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="typeName != null">type_name = #{typeName},</if>
+            <if test="typesOfFabric != null">types_of_fabric = #{typesOfFabric},</if>
+            <if test="colour != null">colour = #{colour},</if>
+            <if test="specification1 != null">specification1 = #{specification1},</if>
+            <if test="specification2 != null">specification2 = #{specification2},</if>
+            <if test="specification3 != null">specification3 = #{specification3},</if>
+            <if test="specification4 != null">specification4 = #{specification4},</if>
+            <if test="specification5 != null">specification5 = #{specification5},</if>
+            <if test="specification6 != null">specification6 = #{specification6},</if>
+            <if test="specification7 != null">specification7 = #{specification7},</if>
+            <if test="specification8 != null">specification8 = #{specification8},</if>
+            <if test="num != null">num = #{num},</if>
+            <if test="square != null">square = #{square},</if>
+            <if test="square2 != null">square2 = #{square2},</if>
+            <if test="square3 != null">square3 = #{square3},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="useTime != null">use_time = #{useTime},</if>
+            <if test="stockingTime != null">stocking_time = #{stockingTime},</if>
+            <if test="outboundTime != null">outbound_time = #{outboundTime},</if>
+            <if test="processingFee != null">processing_fee = #{processingFee},</if>
+            <if test="processingFep2 != null">processing_fep2 = #{processingFep2},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where stocking_id = #{stockingId}
+    </update>
+
+    <delete id="deleteStockingProcessingByStockingId" parameterType="Long">
+        delete from stocking_processing where stocking_id = #{stockingId}
+    </delete>
+
+    <delete id="deleteStockingProcessingByStockingIds" parameterType="String">
+        delete from stocking_processing where stocking_id in 
+        <foreach item="stockingId" collection="array" open="(" separator="," close=")">
+            #{stockingId}
+        </foreach>
+    </delete>
+
+</mapper>
